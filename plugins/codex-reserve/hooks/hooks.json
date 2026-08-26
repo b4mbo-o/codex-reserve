@@ -1,0 +1,118 @@
+{
+  "description": "Codex Reserve lifecycle monitoring and safe landing hooks.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Checking Codex reserve",
+            "additionalContextLimit": 12000
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Checking Codex reserve",
+            "additionalContextLimit": 12000
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Checking Codex reserve",
+            "additionalContextLimit": 12000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Updating Codex reserve",
+            "additionalContextLimit": 12000
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Checking subagent reserve",
+            "additionalContextLimit": 12000
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Updating Codex reserve"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 15,
+            "statusMessage": "Finalizing Codex reserve checkpoint"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/scripts/reserve.py\" hook",
+            "commandWindows": "py -3 -B \"${PLUGIN_ROOT}\\scripts\\reserve.py\" hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

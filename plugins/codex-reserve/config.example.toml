@@ -1,0 +1,25 @@
+[reserve]
+enabled = true
+warning_percent = 80
+safe_stop_percent = 90
+# Instead of safe_stop_percent, you may set reserve_percent = 10.
+debug = false
+
+[reserve.limits]
+short_term = true
+weekly = true
+other = true
+spend_control = true
+disabled_limit_ids = []
+
+[reserve.checkpoint]
+enabled = true
+resume = true
+
+[reserve.behavior]
+block_new_subagents = true
+block_expensive_tools = true
+
+[reserve.monitoring]
+cache_seconds = 60
+fetch_timeout_seconds = 10

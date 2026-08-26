@@ -1,0 +1,22 @@
+{
+  "name": "codex-reserve",
+  "version": "0.1.0",
+  "description": "Reserve the last part of your Codex quota for a safe landing.",
+  "author": {
+    "name": "Codex Reserve contributors"
+  },
+  "license": "MIT",
+  "keywords": ["codex", "quota", "rate-limits", "checkpoint", "hooks"],
+  "interface": {
+    "displayName": "Codex Reserve",
+    "shortDescription": "Keep quota in reserve for a safe landing.",
+    "longDescription": "Monitors structured Codex usage at lifecycle boundaries, warns near the configured reserve, and creates a resumable checkpoint before quota is exhausted.",
+    "developerName": "Codex Reserve contributors",
+    "category": "Productivity",
+    "capabilities": ["Lifecycle hooks", "Checkpointing"],
+    "defaultPrompt": [
+      "Show Codex Reserve status.",
+      "Explain the current reserve configuration."
+    ]
+  }
+}
